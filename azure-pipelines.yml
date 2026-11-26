@@ -1,0 +1,33 @@
+# The same pipeline in Azure DevOps (Azure Pipelines). Compare it with .github/workflows/ci.yml.
+# Part B: translate the steps of ci.yml into this file. tests/test_pipelines.py checks your work.
+trigger:
+  branches:
+    include: [main]
+pr:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+    displayName: 'Set up Python 3.12'
+  - script: |
+      curl -sSLo bicep https://github.com/Azure/bicep/releases/latest/download/bicep-linux-x64
+      chmod +x bicep && sudo mv bicep /usr/local/bin/bicep
+      bicep --version
+    displayName: 'Install Bicep CLI'
+
+  - script: pip install -e ".[dev]"
+    displayName: 'Install Python tools'
+
+
+  - script: ./scripts/check.sh
+    displayName: 'Run all checks'
+
+  - script: docker build -t delivery-insights-api:$(Build.SourceVersion) .
+    displayName: 'Build the container image'
