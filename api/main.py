@@ -34,8 +34,50 @@ def squads() -> list[str]:
     return sorted({m.squad for m in load()})
 
 
-# TODO D1: GET /squads/{squad}/weeks → all weeks of one squad (list[WeekMetrics]).
-#          Unknown squad → HTTPException with status_code 404.
 
-# TODO D2: GET /squads/{squad}/weeks/{week} → one squad in one week (WeekMetrics).
-#          No data → HTTPException with status_code 404.
+@app.get("/squads/{squad}/weeks", response_model=list[WeekMetrics])
+def squad_weeks(squad: str) -> list[WeekMetrics]:
+    results = [m for m in load() if m.squad == squad]
+
+    if not results:
+        raise HTTPException(status_code=404, detail="Squad not found")
+
+    return results
+
+
+@app.get("/squads/{squad}/weeks/{week}", response_model=WeekMetrics)
+def squad_week(squad: str, week: str) -> WeekMetrics:
+    result = next(
+        (m for m in load() if m.squad == squad and m.week == week),
+        None
+    )
+
+    if result is None:
+        raise HTTPException(status_code=404, detail="No data found")
+
+    return result
+
+
+@app.get("/squads/{squad}/on/{day}", response_model=WeekMetrics)
+def on_day(squad: str, day: str) -> WeekMetrics:
+    try:
+        from squad_metrics.events import parse_timestamp
+        from squad_metrics.metrics import iso_week
+    except ImportError:
+        raise HTTPException(
+            status_code=503,
+            detail="Colleague package not installed"
+        ) from None
+
+    date = parse_timestamp(day)
+
+    if date is None:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid date"
+        )
+
+    week = iso_week(date)
+
+    return squad_week(squad, week)
+

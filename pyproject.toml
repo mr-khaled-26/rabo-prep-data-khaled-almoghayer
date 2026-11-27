@@ -8,6 +8,7 @@ dependencies = ["fastapi>=0.110", "uvicorn>=0.29"]
 
 [project.optional-dependencies]
 dev = ["pytest", "httpx", "ruff", "pip-audit", "pyyaml"]
+colleague = ["squad-metrics @ git+https://github.com/OleksDia/rabo-prep-oleksandra-diachenko@v0.1.1"]
 
 [tool.setuptools]
 packages = ["api"]
