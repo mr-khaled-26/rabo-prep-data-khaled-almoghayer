@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobServiceClient
@@ -32,7 +32,7 @@ for blob in raw.list_blobs(name_starts_with="deployments"):
         record = json.loads(line)
 
         record["_source"] = blob.name
-        record["_ingested_at"] = datetime.now(timezone.utc).isoformat()
+        record["_ingested_at"] = datetime.now(UTC).isoformat()
 
         records.append(record)
 

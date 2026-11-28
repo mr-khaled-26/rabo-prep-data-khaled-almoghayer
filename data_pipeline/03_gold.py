@@ -1,7 +1,7 @@
 import csv
 import json
-from io import StringIO
 from datetime import datetime
+from io import StringIO
 
 from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobServiceClient

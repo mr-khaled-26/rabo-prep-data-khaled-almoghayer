@@ -1,7 +1,7 @@
-import json
 import csv
+import json
+from datetime import UTC, datetime
 from io import StringIO
-from datetime import datetime, timezone
 
 from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobServiceClient
@@ -43,7 +43,7 @@ def parse_time(value):
 
         if text.isdigit():
             return datetime.fromtimestamp(
-                int(text) / 1000, tz=timezone.utc
+                int(text) / 1000, tz=UTC
             ).isoformat()
 
         for fmt in (
@@ -53,8 +53,8 @@ def parse_time(value):
             try:
                 dt = datetime.strptime(text, fmt)
                 if dt.tzinfo is None:
-                    dt = dt.replace(tzinfo=timezone.utc)
-                return dt.astimezone(timezone.utc).isoformat()
+                    dt = dt.replace(tzinfo=UTC)
+                return dt.astimezone(UTC).isoformat()
             except ValueError:
                 continue
 
