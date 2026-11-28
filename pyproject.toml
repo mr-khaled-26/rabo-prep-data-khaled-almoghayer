@@ -4,8 +4,12 @@ version = "0.1.0"
 authors = [{ name = "Khaled Almoghayer" }]
 description = "Block 3 of the Motopp Rabobank interview preparation: infrastructure as code and an API"
 requires-python = ">=3.11"
-dependencies = ["fastapi>=0.110", "uvicorn>=0.29"]
-
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "azure-identity",
+    "azure-storage-blob"
+]
 [project.optional-dependencies]
 dev = ["pytest", "httpx", "ruff", "pip-audit", "pyyaml"]
 colleague = ["squad-metrics @ git+https://github.com/OleksDia/rabo-prep-oleksandra-diachenko@v0.1.1"]

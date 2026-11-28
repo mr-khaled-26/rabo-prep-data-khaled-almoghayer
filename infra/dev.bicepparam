@@ -3,3 +3,4 @@ using 'main.bicep'
 
 param env = 'dev'
 param team = 'dfcd'
+param location = 'northeurope'

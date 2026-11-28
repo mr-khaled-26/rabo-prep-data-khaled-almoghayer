@@ -1,0 +1,77 @@
+
+name: Azure CI/CD
+
+on:
+  push:
+    branches: [azure-deployment]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: azure-dev-deployment
+  cancel-in-progress: false
+
+env:
+  ACR_NAME: acrdfcdzbyijcmjgki66
+  ACR_SERVER: acrdfcdzbyijcmjgki66.azurecr.io
+  APP_NAME: ca-dfcd-dev-api
+  RESOURCE_GROUP: rg-dfcd-dev-data
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Bicep CLI
+        run: |
+          curl -sSLo bicep https://github.com/Azure/bicep/releases/latest/download/bicep-linux-x64
+          chmod +x bicep
+          sudo mv bicep /usr/local/bin/bicep
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Run all checks
+        run: bash scripts/check.sh
+
+  deploy:
+    needs: checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Login to ACR
+        run: az acr login --name "$ACR_NAME"
+
+      - name: Build and push Docker image
+        run: |
+          IMAGE="$ACR_SERVER/delivery-insights-api:${{ github.sha }}"
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+
+
+      - name: Deploy to Azure Container Apps
+        run: |
+          az containerapp update \
+            --name "$APP_NAME" \
+            --resource-group "$RESOURCE_GROUP" \
+            --image "$ACR_SERVER/delivery-insights-api:${{ github.sha }}" \
+            --set-env-vars \
+              AZURE_BLOB_URL=https://stdfcddevdata.blob.core.windows.net/gold/gold_deployments_per_week.csv \
+              AZURE_CLIENT_ID=${{ vars.APP_MANAGED_IDENTITY_CLIENT_ID }}

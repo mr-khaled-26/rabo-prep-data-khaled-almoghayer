@@ -5,8 +5,12 @@ The data is invented: data/gold_deployments_per_week.csv (gold table of Block 1,
 """
 
 import csv
+import os
+from io import StringIO
 from pathlib import Path
 
+from azure.identity import DefaultAzureCredential
+from azure.storage.blob import BlobClient
 from fastapi import FastAPI, HTTPException  # noqa: F401  (you need HTTPException in D1 and D2)
 from pydantic import BaseModel
 
@@ -24,9 +28,25 @@ class WeekMetrics(BaseModel):
 
 
 def load() -> list[WeekMetrics]:
+    blob_url = os.getenv("AZURE_BLOB_URL")
+
+    if blob_url:
+        credential = DefaultAzureCredential()
+
+        blob = BlobClient.from_blob_url(
+            blob_url,
+            credential=credential
+        )
+
+        content = blob.download_blob().readall().decode("utf-8")
+
+        return [
+            WeekMetrics(**row)
+            for row in csv.DictReader(StringIO(content))
+        ]
+
     with open(DATA, encoding="utf-8") as f:
         return [WeekMetrics(**row) for row in csv.DictReader(f)]
-
 
 @app.get("/squads", response_model=list[str])
 def squads() -> list[str]:
