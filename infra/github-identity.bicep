@@ -1,3 +1,4 @@
+
 param location string = resourceGroup().location
 
 resource githubIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
@@ -10,7 +11,7 @@ resource githubCredential 'Microsoft.ManagedIdentity/userAssignedIdentities/fede
   name: 'github-azure-deployment'
   properties: {
     issuer: 'https://token.actions.githubusercontent.com'
-    subject: 'repo:mr-khaled-26/rabo-prep-data-khaled-almoghayer:ref:refs/heads/azure-deployment'
+    subject: 'repo:mr-khaled-26@287940958/rabo-prep-data-khaled-almoghayer@1472905846:ref:refs/heads/azure-deployment'
     audiences: [
       'api://AzureADTokenExchange'
     ]
