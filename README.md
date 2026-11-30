@@ -2,7 +2,7 @@
 
 **Cloud engineering portfolio project** — Microsoft Azure, Bicep, Python/FastAPI, Docker, GitHub Actions, Azure Container Apps, and a Bronze → Silver → Gold data pipeline.
 
-> **Start with the [full Azure implementation on the `azure-deployment` branch](https://github.com/mr-khaled-26/rabo-prep-data-khaled-almoghayer/tree/azure-deployment).** The default `main` branch contains the earlier baseline/starter implementation; the `azure-deployment` branch contains the cloud deployment and expanded data pipeline work.
+> **Start with the [full Azure implementation on the `azure-deployment` branch](https://github.com/mr-khaled-26/azure-data-platform-automation/tree/azure-deployment).** The default `main` branch contains the earlier baseline/starter implementation; the `azure-deployment` branch contains the cloud deployment and expanded data pipeline work.
 
 ## Project at a glance
 
@@ -30,15 +30,15 @@ flowchart LR
 
 ## Explore the implementation
 
-**[View the complete project branch](https://github.com/mr-khaled-26/rabo-prep-data-khaled-almoghayer/tree/azure-deployment)**, including:
+**[View the complete project branch](https://github.com/mr-khaled-26/azure-data-platform-automation/tree/azure-deployment)**, including:
 
 | Area | Source |
 | --- | --- |
-| API implementation | [`api/main.py`](https://github.com/mr-khaled-26/rabo-prep-data-khaled-almoghayer/blob/azure-deployment/api/main.py) |
-| Azure infrastructure | [`infra/`](https://github.com/mr-khaled-26/rabo-prep-data-khaled-almoghayer/tree/azure-deployment/infra) |
-| Bronze / Silver / Gold processing | [`data_pipeline/`](https://github.com/mr-khaled-26/rabo-prep-data-khaled-almoghayer/tree/azure-deployment/data_pipeline) |
-| CI/CD automation | [Azure GitHub Actions workflow](https://github.com/mr-khaled-26/rabo-prep-data-khaled-almoghayer/blob/azure-deployment/.github/workflows/cd.yml) |
-| Container build | [`Dockerfile`](https://github.com/mr-khaled-26/rabo-prep-data-khaled-almoghayer/blob/azure-deployment/Dockerfile) |
+| API implementation | [`api/main.py`](https://github.com/mr-khaled-26/azure-data-platform-automation/blob/azure-deployment/api/main.py) |
+| Azure infrastructure | [`infra/`](https://github.com/mr-khaled-26/azure-data-platform-automation/tree/azure-deployment/infra) |
+| Bronze / Silver / Gold processing | [`data_pipeline/`](https://github.com/mr-khaled-26/azure-data-platform-automation/tree/azure-deployment/data_pipeline) |
+| CI/CD automation | [Azure GitHub Actions workflow](https://github.com/mr-khaled-26/azure-data-platform-automation/blob/azure-deployment/.github/workflows/cd.yml) |
+| Container build | [`Dockerfile`](https://github.com/mr-khaled-26/azure-data-platform-automation/blob/azure-deployment/Dockerfile) |
 
 ## Run the baseline API locally (`main`)
 
